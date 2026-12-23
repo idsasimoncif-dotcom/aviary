@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aviary La Plume — La Communauté des Passionnés</title>
+  <meta name="description" content="Aviary La Plume : échangez, apprenez et partagez avec des milliers d'amoureux du Phyrrura Molina et des oiseaux exotiques. Forum, groupes régionaux, galerie photos et conseils d'experts." />
+  <link rel="icon" type="image/png" href="assets/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cinzel:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- SVG Sprite for reusable icons & logo -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="brand-parrot" viewBox="0 0 64 64">
+      <defs>
+        <linearGradient id="parrotWing" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0b7cb0"/>
+          <stop offset="100%" stop-color="#08304d"/>
+        </linearGradient>
+        <linearGradient id="parrotGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#58b947"/>
+          <stop offset="100%" stop-color="#267d3f"/>
+        </linearGradient>
+      </defs>
+      <!-- Outer crescent ring -->
+      <path d="M40.5 9.2A25.5 25.5 0 1 0 54 44.5" fill="none" stroke="url(#parrotWing)" stroke-width="5.2" stroke-linecap="round"/>
+      <path d="M13 43.2A23 23 0 0 1 21 12.2" fill="none" stroke="#f5b81c" stroke-width="4.2" stroke-linecap="round"/>
+      <!-- Parrot silhouette body -->
+      <path d="M29 14c7.5 0 13.8 5.2 15.2 12.2l5.6 1.5c1.8.5 2.4 2.8.9 4l-4.1 3.3c.2 9.8-5.5 19.6-15 24.4 2.6-6.2 3.1-12.5 1.3-18.1-4.8 4.4-10.7 6.7-15.9 6.2 1.2-6.4 1.6-13.2 4.6-19.7C23.5 21.5 25.4 14 29 14z" fill="url(#parrotGreen)"/>
+      <!-- Wing blue sweep -->
+      <path d="M23.5 34.5c4.5-6.5 11.4-9.2 18.2-6.4-.8 8.3-4.6 16.5-10.8 22.8-.6-5.2-3.4-11.2-7.4-16.4z" fill="url(#parrotWing)"/>
+      <!-- Chest golden highlight -->
+      <path d="M24 23c1.8-4.5 5.4-7.2 9.2-7.2-1.8 4.6-2.4 9.5-.8 14.5-3.4 2.6-6.8 3.7-9.8 3.5.3-3.7.7-7.4 1.4-10.8z" fill="#f5b81c" opacity="0.92"/>
+      <!-- Beak -->
+      <path d="M43.8 19.8c3.6-.1 6.7 1.8 7.6 5.1-2.5.8-5 .7-7.1-.3-.8-1.6-1-3.2-.5-4.8z" fill="#0d2a3f"/>
+      <!-- Eye -->
+      <circle cx="38.2" cy="19.8" r="2.2" fill="#ffffff"/>
+      <circle cx="38.6" cy="19.8" r="1.1" fill="#091d2d"/>
+    </symbol>
+
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path d="m20 20-3.8-3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="9" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M2.5 12h19M12 2.5a14 14 0 0 1 0 19M12 2.5a14 14 0 0 0 0 19" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24">
+      <path d="M21 14.5a2 2 0 0 1-2 2H8l-4.5 4V5.5a2 2 0 0 1 2-2H19a2 2 0 0 1 2 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-tag" viewBox="0 0 24 24">
+      <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="7" cy="7" r="1.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24">
+      <path d="M2.2 12S5.8 5.5 12 5.5 21.8 12 21.8 12 18.2 18.5 12 18.5 2.2 12 2.2 12z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+      <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/>
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path d="M12 21s7-5.9 7-11.2a7 7 0 1 0-14 0C5 15.1 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="12" cy="9.8" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M12 20.5s-7.5-4.7-9.6-9C.9 8.2 2.8 4.8 6.4 4.5c2-.2 3.8.8 5.6 2.8 1.8-2 3.6-3 5.6-2.8 3.6.3 5.5 3.7 4 7-2.1 4.3-9.6 9-9.6 9z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <!-- HEADER -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Aviary La Plume - Accueil">
+        <img src="assets/logo-mark.png" alt="Logo Aviary La Plume" class="brand-img" width="56" height="56" />
+        <span class="brand-text">
+          <span class="brand-name-aviary">AVIARY</span>
+          <span class="brand-name-plume">LA PLUME</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Accueil</a></li>
+          <li><a href="a-propos.html" class="nav-link">À propos</a></li>
+          <li class="nav-dropdown-wrap">
+            <a href="#forum" class="nav-link nav-link-active" id="communityNavToggle" aria-expanded="false">
+              Communauté
+              <svg class="chevron-icon" aria-hidden="true"><use href="#icon-chevron-down"/></svg>
+            </a>
+            <div class="nav-dropdown" id="communityDropdown" role="menu">
+              <a href="#forum" role="menuitem">Forum de discussions</a>
+              <a href="#groupes" role="menuitem">Groupes &amp; Clubs régionaux</a>
+              <a href="#membres" role="menuitem">Membres actifs</a>
+              <a href="#galerie" role="menuitem">Galerie photos</a>
+            </div>
+          </li>
+          <li><a href="evenements.html" class="nav-link">Événements</a></li>
+          <li><a href="ressources.html" class="nav-link">Ressources</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-circle-btn" id="headerSearchBtn" aria-label="Rechercher dans la communauté" title="Rechercher">
+          <svg aria-hidden="true"><use href="#icon-search"/></svg>
+        </button>
+        <button class="btn btn-navy btn-header" data-open-modal="joinModal">
+          Rejoindre la communauté
+          <svg class="btn-arrow" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg aria-hidden="true"><use href="#icon-menu"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="index.html" class="mobile-nav-link">Accueil</a>
+      <a href="a-propos.html" class="mobile-nav-link">À propos</a>
+      <a href="#forum" class="mobile-nav-link active">Communauté</a>
+      <a href="evenements.html" class="mobile-nav-link">Événements</a>
+      <a href="ressources.html" class="mobile-nav-link">Ressources</a>
+      <a href="contact.html" class="mobile-nav-link">Contact</a>
+      <button class="btn btn-navy mobile-join-btn" data-open-modal="joinModal">
+        Rejoindre la communauté
+        <svg class="btn-arrow" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="apropos">
+      <div class="hero-bg-layer" aria-hidden="true">
+        <img src="assets/hero-conures.jpg" alt="" class="hero-bg-image" />
+        <div class="hero-fade-overlay"></div>
+        <!-- Decorative yellow/blue corner accent arcs matching mockup -->
+        <svg class="hero-deco-right" viewBox="0 0 260 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M260 0H185C205 68 232 108 260 155V0Z" fill="#00689d" opacity="0.22"/>
+          <path d="M260 140C208 205 186 285 205 375L260 440V140Z" fill="#f5b81c"/>
+          <path d="M260 280C226 322 204 374 202 440H260V280Z" fill="#00689d"/>
+          <path d="M260 365C240 388 228 415 224 440H260V365Z" fill="#2d8a4e"/>
+        </svg>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="hero-pill-badge">
+            <span class="badge-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><use href="#icon-users"/></svg>
+            </span>
+            <span>Espace Communauté</span>
+          </div>
+
+          <h1 class="hero-title">
+            La Communauté<br />des Passionnés
+          </h1>
+
+          <p class="hero-subtitle">
+            Échangez, apprenez et partagez avec des milliers d’amoureux du Phyrrura Molina chez Aviary La Plume. Ensemble, faisons grandir notre passion.
+          </p>
+
+          <!-- Search Pill -->
+          <form class="hero-search" id="heroSearchForm" role="search" aria-label="Rechercher dans la communauté">
+            <svg class="search-input-icon" aria-hidden="true"><use href="#icon-search"/></svg>
+            <input
+              type="search"
+              id="heroSearchInput"
+              class="hero-search-input"
+              placeholder="Rechercher un sujet, un groupe, un membre..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-yellow btn-search">Rechercher</button>
+          </form>
+
+          <!-- Filter Pills -->
+          <div class="filter-pills" id="categoryFilters" role="tablist" aria-label="Filtrer les discussions par catégorie">
+            <button type="button" class="filter-pill active" data-category="Tout" role="tab" aria-selected="true">Tout</button>
+            <button type="button" class="filter-pill" data-category="Soins & Santé" role="tab" aria-selected="false">Soins &amp; Santé</button>
+            <button type="button" class="filter-pill" data-category="Alimentation" role="tab" aria-selected="false">Alimentation</button>
+            <button type="button" class="filter-pill" data-category="Comportement" role="tab" aria-selected="false">Comportement</button>
+            <button type="button" class="filter-pill" data-category="Habitat" role="tab" aria-selected="false">Habitat</button>
+            <button type="button" class="filter-pill" data-category="Partage d'expériences" role="tab" aria-selected="false">Partage d'expériences</button>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-yellow btn-lg" data-open-modal="newTopicModal">
+              Créer un sujet
+              <svg class="btn-arrow" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+            </button>
+            <a href="#forum" class="btn btn-outline btn-lg">Explorer le forum</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS BANNER BAR -->
+    <section class="stats-section" aria-label="Chiffres clés de la communauté">
+      <div class="container">
+        <div class="stats-bar">
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><use href="#icon-users"/></svg>
+              </div>
+              <div class="stat-text">
+                <span class="stat-value">12K+</span>
+                <span class="stat-label">Membres actifs</span>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <div class="stat-icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><use href="#icon-globe"/></svg>
+              </div>
+              <div class="stat-text">
+                <span class="stat-value">18</span>
+                <span class="stat-label">Pays représentés</span>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <div class="stat-icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><use href="#icon-message"/></svg>
+              </div>
+              <div class="stat-text">
+                <span class="stat-value">45K+</span>
+                <span class="stat-label">Messages</span>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <div class="stat-icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><use href="#icon-tag"/></svg>
+              </div>
+              <div class="stat-text">
+                <span class="stat-value">35+</span>
+                <span class="stat-label">Groupes locaux</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-slogan-wrap" aria-hidden="true">
+            <span class="stats-slogan">Une passion<br />qui nous unit</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORUM SECTION -->
+    <section class="section forum-section" id="forum">
+      <div class="container">
+        <div class="section-eyebrow">
+          <span class="eyebrow-bar" aria-hidden="true"></span>
+          <span>LE FORUM DE LA COMMUNAUTÉ</span>
+        </div>
+
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Discussions Récentes du Forum</h2>
+            <p class="section-subtitle">Les derniers échanges et conseils de nos membres</p>
+          </div>
+          <button type="button" class="section-link-btn" id="toggleAllTopicsBtn">
+            Voir tout le forum
+            <svg class="btn-arrow" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+          </button>
+        </div>
+
+        <!-- Active Filter Notice -->
+        <div class="filter-status" id="filterStatus" hidden>
+          <span id="filterStatusText"></span>
+          <button type="button" class="filter-reset-btn" id="resetFilterBtn">Réinitialiser</button>
+        </div>
+
+        <div class="forum-grid" id="forumGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- GROUPS & ACTIVE MEMBERS SPLIT SECTION -->
+    <section class="section split-section" id="groupes">
+      <div class="container">
+        <div class="split-grid">
+          <!-- Left: Groups & Regional Clubs -->
+          <div class="groups-column">
+            <div class="section-header-row compact">
+              <div>
+                <h2 class="section-title">Groupes &amp; Clubs Régionaux</h2>
+                <p class="section-subtitle">Rejoignez des passionnés près de chez vous</p>
+              </div>
+              <button type="button" class="section-link-btn" id="showAllGroupsBtn">
+                Voir tous les groupes
+                <svg class="btn-arrow" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+              </button>
+            </div>
+
+            <div class="groups-grid" id="groupsGrid">
+              <!-- Group Card 1 -->
+              <article class="group-card" data-group-id="idf">
+                <div class="group-thumb-wrap">
+                  <img src="assets/group-idf.jpg" alt="Phyrrura Club Île-de-France" class="group-thumb" />
+                </div>
+                <div class="group-info">
+                  <h3 class="group-title">Phyrrura Club Île-de-France</h3>
+                  <p class="group-meta">
+                    <svg class="meta-icon" aria-hidden="true"><use href="#icon-pin"/></svg>
+                    <span>Paris &amp; Île-de-France</span>
+                  </p>
+                  <p class="group-meta">
+                    <svg class="meta-icon" aria-hidden="true"><use href="#icon-users"/></svg>
+                    <span><strong class="group-member-count">2 450</strong> membres • 12 événements</span>
+                  </p>
+                  <button type="button" class="btn btn-navy btn-group" data-join-group="idf">
+                    Rejoindre le groupe
+                    <svg class="btn-arrow" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+                  </button>
+                </div>
+              </article>
+
+              <!-- Group Card 2 -->
+              <article class="group-card" data-group-id="occitanie">
+                <div class="group-thumb-wrap">
+                  <img src="assets/group-occitanie.jpg" alt="Passionnés Phyrrura Sud & Occitanie" class="group-thumb" />
+                </div>
+                <div class="group-info">
+                  <h3 class="group-title">Passionnés Phyrrura Sud &amp; Occitanie</h3>
+                  <p class="group-meta">
+                    <svg class="meta-icon" aria-hidden="true"><use href="#icon-pin"/></svg>
+                    <span>Toulouse &amp; Sud</span>
+                  </p>
+                  <p class="group-meta">
+                    <svg class="meta-icon" aria-hidden="true"><use href="#icon-users"/></svg>
+                    <span><strong class="group-member-count">1 820</strong> membres • 8 événements</span>
+                  </p>
+                  <button type="button" class="btn btn-navy btn-group" data-join-group="occitanie">
+                    Rejoindre le groupe
+                    <svg class="btn-arrow" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Right: Active Members -->
+          <aside class="members-column" id="membres">
+            <div class="section-header-row compact">
+              <div>
+                <h2 class="section-title">Membres Actifs</h2>
+                <p class="section-subtitle">Nos contributeurs les plus engagés</p>
+              </div>
+            </div>
+
+            <div class="members-list" id="membersList">
+              <!-- Member 1 -->
+              <div class="member-row" data-member-id="youssef">
+                <img src="assets/avatar-youssef.jpg" alt="Portrait de Youssef El Amine" class="member-avatar" />
+                <div class="member-info">
+                  <div class="member-name-line">
+                    <span class="member-name">Youssef El Amine</span>
+                    <span class="role-badge role-expert">Expert Conseil</span>
+                  </div>
+                  <span class="member-posts">384 messages</span>
+                </div>
+                <button type="button" class="btn btn-yellow btn-follow" data-follow-btn="youssef">Suivre</button>
+              </div>
+
+              <!-- Member 2 -->
+              <div class="member-row" data-member-id="elise">
+                <img src="assets/avatar-elise.jpg" alt="Portrait d'Elise Moreau" class="member-avatar" />
+                <div class="member-info">
+                  <div class="member-name-line">
+                    <span class="member-name">Elise Moreau</span>
+                    <span class="role-badge role-breeder">Éleveuse Passionnée</span>
+                  </div>
+                  <span class="member-posts">295 messages</span>
+                </div>
+                <button type="button" class="btn btn-yellow btn-follow" data-follow-btn="elise">Suivre</button>
+              </div>
+
+              <!-- Member 3 -->
+              <div class="member-row" data-member-id="marc">
+                <img src="assets/avatar-marc.jpg" alt="Portrait de Marc Laurent" class="member-avatar" />
+                <div class="member-info">
+                  <div class="member-name-line">
+                    <span class="member-name">Marc Laurent</span>
+                    <span class="role-badge role-mod">Modérateur</span>
+                  </div>
+                  <span class="member-posts">412 messages</span>
+                </div>
+                <button type="button" class="btn btn-yellow btn-follow" data-follow-btn="marc">Suivre</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="section gallery-section" id="galerie">
+      <div class="container">
+        <div class="section-eyebrow">
+          <span class="eyebrow-bar" aria-hidden="true"></span>
+          <span>GALERIE PHOTOS</span>
+        </div>
+
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Partages de la Communauté</h2>
+            <p class="section-subtitle">Les plus beaux moments partagés par nos membres en image</p>
+          </div>
+          <button type="button" class="section-link-btn" id="viewGalleryBtn">
+            Voir toute la galerie
+            <svg class="btn-arrow" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+          </button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner-section">
+      <!-- Outer decorative corner curves like mockup -->
+      <div class="cta-outer-waves" aria-hidden="true">
+        <svg class="cta-wave-left" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 10C72 30 120 90 132 180H0V10Z" fill="#00689d" opacity="0.9"/>
+          <path d="M0 68C58 72 95 112 108 180H0V68Z" fill="#4f9c46"/>
+          <path d="M0 120C42 124 68 148 80 180H0V120Z" fill="#f5b81c"/>
+        </svg>
+        <svg class="cta-wave-right" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M180 0C105 26 52 94 42 180H180V0Z" fill="#f5b81c"/>
+          <path d="M180 60C124 72 86 116 74 180H180V60Z" fill="#00689d"/>
+          <path d="M180 122C140 128 112 152 100 180H180V122Z" fill="#2d8a4e"/>
+        </svg>
+      </div>
+
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-copy">
+            <h2 class="cta-title">Rejoignez la plus grande communauté de passionnés !</h2>
+            <p class="cta-subtitle">
+              Créez votre profil gratuitement dès aujourd’hui pour échanger, partager vos photos et participer aux événements.
+            </p>
+          </div>
+
+          <div class="cta-action">
+            <button type="button" class="btn btn-yellow btn-lg" data-open-modal="joinModal">
+              Créer mon profil
+              <svg class="btn-arrow" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+            </button>
+          </div>
+
+          <div class="cta-parrot-wrap" aria-hidden="true">
+            <img src="assets/cta-parrot.jpg" alt="" class="cta-parrot-img" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="contact">
+    <!-- Decorative corner waves -->
+    <svg class="footer-wave-left" viewBox="0 0 190 220" fill="none" aria-hidden="true">
+      <path d="M0 0C68 38 110 112 128 220H0V0Z" fill="#00689d" opacity="0.55"/>
+      <path d="M0 95C52 110 86 154 98 220H0V95Z" fill="#4f9c46" opacity="0.65"/>
+      <path d="M0 152C36 160 60 186 70 220H0V152Z" fill="#f5b81c" opacity="0.9"/>
+    </svg>
+    <svg class="footer-wave-right" viewBox="0 0 190 220" fill="none" aria-hidden="true">
+      <path d="M190 0C122 38 80 112 62 220H190V0Z" fill="#00689d" opacity="0.55"/>
+      <path d="M190 95C138 110 104 154 92 220H190V95Z" fill="#f5b81c" opacity="0.88"/>
+      <path d="M190 152C154 160 130 186 120 220H190V152Z" fill="#2d8a4e" opacity="0.8"/>
+    </svg>
+
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="#top" class="brand brand-light" aria-label="Aviary La Plume - Accueil">
+            <img src="assets/logo-mark.png" alt="Logo Aviary La Plume" class="brand-img brand-img-footer" width="58" height="58" />
+            <span class="brand-text">
+              <span class="brand-name-aviary">AVIARY</span>
+              <span class="brand-name-plume">LA PLUME</span>
+            </span>
+          </a>
+          <p class="footer-tagline">Partage • Protection • Entraide</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Navigation pied de page">
+          <a href="index.html">Accueil</a>
+          <a href="a-propos.html">À propos</a>
+          <a href="#forum" class="active">Communauté</a>
+          <a href="evenements.html">Événements</a>
+          <a href="ressources.html">Ressources</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="footer-social">
+          <span class="social-heading">Suivez-nous</span>
+          <div class="social-icons">
+            <a href="#youtube" aria-label="YouTube" class="social-link" data-social="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2A29.4 29.4 0 0 0 2 12a29.4 29.4 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2A29.4 29.4 0 0 0 22 12a29.4 29.4 0 0 0-.4-4.8zM10 15.2V8.8l5.3 3.2-5.3 3.2z"/>
+              </svg>
+            </a>
+            <a href="#facebook" aria-label="Facebook" class="social-link" data-social="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2.2A9.8 9.8 0 0 0 10.5 21.7v-6.9H8v-2.8h2.5V9.8c0-2.5 1.5-3.8 3.7-3.8 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6v1.8h2.7l-.4 2.8h-2.3v6.9A9.8 9.8 0 0 0 12 2.2z"/>
+              </svg>
+            </a>
+            <a href="#instagram" aria-label="Instagram" class="social-link" data-social="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+            <a href="#x" aria-label="X (Twitter)" class="social-link" data-social="X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.2 3h3.2l-7 8 8.2 10h-6.4l-5-6.6L5.5 21H2.3l7.5-8.6L1.9 3h6.6l4.5 6L18.2 3zm-1.1 16.1h1.8L7.5 4.8H5.6l11.5 14.3z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Aviary La Plume. Tous droits réservés.</p>
+        <div class="footer-legal">
+          <a href="#confidentialite">Politique de confidentialité</a>
+          <span aria-hidden="true">|</span>
+          <a href="#conditions">Conditions d’utilisation</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: CREATE NEW TOPIC -->
+  <div class="modal-backdrop" id="newTopicModal" role="dialog" aria-modal="true" aria-labelledby="newTopicTitle" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Fermer">
+        <svg aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+      <h2 id="newTopicTitle" class="modal-title">Créer un nouveau sujet</h2>
+      <p class="modal-desc">Partagez une question, un conseil ou votre expérience avec les membres du forum.</p>
+      <form id="newTopicForm" class="modal-form">
+        <label class="form-field">
+          <span>Titre du sujet</span>
+          <input type="text" id="topicTitleInput" required maxlength="120" placeholder="Ex : Comment habituer mon conure aux légumes verts ?" />
+        </label>
+        <label class="form-field">
+          <span>Catégorie</span>
+          <select id="topicCategorySelect" required>
+            <option value="Soins & Santé">Soins &amp; Santé</option>
+            <option value="Alimentation">Alimentation</option>
+            <option value="Comportement">Comportement</option>
+            <option value="Habitat">Habitat</option>
+            <option value="Partage d'expériences">Partage d'expériences</option>
+          </select>
+        </label>
+        <label class="form-field">
+          <span>Votre message</span>
+          <textarea id="topicContentInput" rows="4" required maxlength="600" placeholder="Décrivez votre situation ou partagez vos astuces..."></textarea>
+        </label>
+        <label class="form-field">
+          <span>Votre pseudo</span>
+          <input type="text" id="topicAuthorInput" required maxlength="32" placeholder="Ex : Camille D." />
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-modal>Annuler</button>
+          <button type="submit" class="btn btn-yellow">Publier le sujet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TOPIC VIEWER -->
+  <div class="modal-backdrop" id="topicViewerModal" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" hidden>
+    <div class="modal-card modal-lg">
+      <button type="button" class="modal-close" data-close-modal aria-label="Fermer">
+        <svg aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+      <div id="topicViewerContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: JOIN / CREATE PROFILE -->
+  <div class="modal-backdrop" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="joinModalTitle" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Fermer">
+        <svg aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+      <div class="modal-brand-badge">
+        <img src="assets/logo-mark.png" alt="Logo Aviary La Plume" class="modal-logo-img" width="60" height="60" />
+      </div>
+      <h2 id="joinModalTitle" class="modal-title">Rejoindre la communauté</h2>
+      <p class="modal-desc">Créez votre profil gratuitement pour discuter sur le forum, suivre les membres et rejoindre des clubs près de chez vous.</p>
+      <form id="joinForm" class="modal-form">
+        <label class="form-field">
+          <span>Nom complet ou pseudo</span>
+          <input type="text" id="joinNameInput" required placeholder="Ex : Léa Martin" />
+        </label>
+        <label class="form-field">
+          <span>Adresse e-mail</span>
+          <input type="email" id="joinEmailInput" required placeholder="lea@exemple.fr" />
+        </label>
+        <label class="form-field">
+          <span>Votre région</span>
+          <input type="text" id="joinRegionInput" placeholder="Ex : Lyon, Paris, Montréal, Bruxelles..." />
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-modal>Plus tard</button>
+          <button type="submit" class="btn btn-yellow">Créer mon profil</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: GALLERY LIGHTBOX -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Photo de la galerie" hidden>
+    <div class="lightbox-card">
+      <button type="button" class="modal-close lightbox-close" data-close-modal aria-label="Fermer">
+        <svg aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+      <img id="lightboxImage" src="" alt="" class="lightbox-img" />
+      <div class="lightbox-bar">
+        <div>
+          <strong id="lightboxHandle"></strong>
+          <p id="lightboxCaption"></p>
+        </div>
+        <button type="button" class="lightbox-like-btn" id="lightboxLikeBtn">
+          <svg aria-hidden="true"><use href="#icon-heart"/></svg>
+          <span id="lightboxLikes">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="i18n.js"></script>
+  <script src="shared.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

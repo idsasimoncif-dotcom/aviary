@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>À propos — Aviary La Plume</title>
+  <meta name="description" content="Découvrez l'histoire, les valeurs et l'équipe passionnée d'Aviary La Plume, dédiée au bien-être du Phyrrura Molina." />
+  <link rel="icon" type="image/png" href="assets/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cinzel:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Aviary La Plume - Accueil">
+        <img src="assets/logo-mark.png" alt="Logo Aviary La Plume" class="brand-img" width="56" height="56" />
+        <span class="brand-text">
+          <span class="brand-name-aviary">AVIARY</span>
+          <span class="brand-name-plume">LA PLUME</span>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Accueil</a></li>
+          <li><a href="a-propos.html" class="nav-link nav-link-active">À propos</a></li>
+          <li class="nav-dropdown-wrap">
+            <a href="index.html#forum" class="nav-link" id="communityNavToggle" data-direct-link="true" aria-expanded="false">
+              Communauté
+              <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <div class="nav-dropdown" id="communityDropdown" role="menu">
+              <a href="index.html#forum" role="menuitem">Forum de discussions</a>
+              <a href="index.html#groupes" role="menuitem">Groupes &amp; Clubs régionaux</a>
+              <a href="index.html#membres" role="menuitem">Membres actifs</a>
+              <a href="index.html#galerie" role="menuitem">Galerie photos</a>
+            </div>
+          </li>
+          <li><a href="evenements.html" class="nav-link">Événements</a></li>
+          <li><a href="ressources.html" class="nav-link">Ressources</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-circle-btn" id="headerSearchBtn" aria-label="Rechercher" title="Rechercher">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-3.8-3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="btn btn-navy btn-header" data-open-modal="joinModal">
+          Rejoindre la communauté
+          <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="index.html" class="mobile-nav-link">Accueil</a>
+      <a href="a-propos.html" class="mobile-nav-link active">À propos</a>
+      <a href="index.html#forum" class="mobile-nav-link">Communauté</a>
+      <a href="evenements.html" class="mobile-nav-link">Événements</a>
+      <a href="ressources.html" class="mobile-nav-link">Ressources</a>
+      <a href="contact.html" class="mobile-nav-link">Contact</a>
+      <button class="btn btn-navy mobile-join-btn" data-open-modal="joinModal">Rejoindre la communauté →</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div class="section-eyebrow"><span class="eyebrow-bar"></span><span>NOTRE HISTOIRE</span></div>
+        <h1 class="page-hero-title">À propos d’Aviary La Plume</h1>
+        <p class="page-hero-subtitle">Née d’une passion sincère pour les Phyrrura Molina, notre communauté réunit éleveurs éthiques, vétérinaires conseillers et amoureux des oiseaux dans 18 pays.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container about-story-grid">
+        <div>
+          <div class="section-eyebrow"><span class="eyebrow-bar"></span><span>NOTRE MISSION</span></div>
+          <h2 class="section-title">Un espace bienveillant pour échanger et protéger</h2>
+          <p class="forum-card-snippet" style="margin-top:0.85rem;font-size:0.95rem;line-height:1.68;">
+            Chez <strong>Aviary La Plume</strong>, nous sommes convaincus qu’un oiseau heureux commence par un humain bien informé. Depuis notre création, nous partageons des conseils vérifiés sur la nutrition, le comportement, l’enrichissement et la santé des conures à joues vertes.
+          </p>
+          <p class="forum-card-snippet" style="margin-top:0.75rem;font-size:0.95rem;line-height:1.68;">
+            Chaque jour, des milliers de membres publient leurs retours d’expérience, organisent des rencontres locales et accompagnent les nouveaux adoptants pas à pas.
+          </p>
+          <div class="hero-cta-row">
+            <a href="ressources.html" class="btn btn-yellow btn-lg">Découvrir nos guides →</a>
+            <a href="contact.html" class="btn btn-outline btn-lg">Nous contacter</a>
+          </div>
+        </div>
+        <div>
+          <img src="assets/group-occitanie.jpg" alt="Deux conures Phyrrura Molina chez Aviary La Plume" class="about-story-img" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-eyebrow"><span class="eyebrow-bar"></span><span>NOS VALEURS</span></div>
+        <h2 class="section-title" style="margin-bottom:1.25rem">Les piliers d’Aviary La Plume</h2>
+        <div class="values-grid">
+          <article class="value-card">
+            <div class="value-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>Partage &amp; pédagogie</h3>
+            <p>Des guides clairs, un forum respectueux et des réponses concrètes basées sur l’expérience terrain et l’observation quotidienne.</p>
+          </article>
+          <article class="value-card">
+            <div class="value-icon green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Protection &amp; éthique</h3>
+            <p>Nous défendons l’adoption responsable, le respect du bien-être animal et la lutte contre le commerce illégal d’oiseaux exotiques.</p>
+          </article>
+          <article class="value-card">
+            <div class="value-icon yellow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Entraide locale</h3>
+            <p>Plus de 35 groupes régionaux pour rencontrer d’autres passionnés, échanger du matériel et s’entraider pendant les vacances.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-bottom:2.8rem">
+      <div class="container">
+        <div class="section-eyebrow"><span class="eyebrow-bar"></span><span>L’ÉQUIPE &amp; MODÉRATION</span></div>
+        <h2 class="section-title" style="margin-bottom:1.25rem">Les passionnés derrière la communauté</h2>
+        <div class="team-grid">
+          <article class="team-card">
+            <img src="assets/avatar-youssef.jpg" alt="Youssef El Amine" class="team-avatar" />
+            <h3>Youssef El Amine</h3>
+            <span class="role-badge role-expert">Expert Conseil</span>
+            <p>Spécialiste du comportement et de la nutrition des conures depuis plus de 10 ans.</p>
+          </article>
+          <article class="team-card">
+            <img src="assets/avatar-elise.jpg" alt="Elise Moreau" class="team-avatar" />
+            <h3>Elise Moreau</h3>
+            <span class="role-badge role-breeder">Éleveuse Passionnée</span>
+            <p>Accompagne les familles dans la mise en place de volières naturelles et sécurisées.</p>
+          </article>
+          <article class="team-card">
+            <img src="assets/avatar-marc.jpg" alt="Marc Laurent" class="team-avatar" />
+            <h3>Marc Laurent</h3>
+            <span class="role-badge role-mod">Modérateur Principal</span>
+            <p>Veille à la bienveillance des échanges et anime nos ateliers mensuels en ligne.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner-section">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-copy">
+            <h2 class="cta-title">Prêt à rejoindre l’aventure Aviary La Plume ?</h2>
+            <p class="cta-subtitle">Créez votre profil gratuitement et accédez au forum, aux clubs régionaux et à nos guides pratiques.</p>
+          </div>
+          <div class="cta-action">
+            <button type="button" class="btn btn-yellow btn-lg" data-open-modal="joinModal">Créer mon profil →</button>
+          </div>
+          <div class="cta-parrot-wrap" aria-hidden="true">
+            <img src="assets/cta-parrot.jpg" alt="" class="cta-parrot-img" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="index.html" class="brand brand-light">
+            <img src="assets/logo-mark.png" alt="Logo Aviary La Plume" class="brand-img brand-img-footer" width="58" height="58" />
+            <span class="brand-text">
+              <span class="brand-name-aviary">AVIARY</span>
+              <span class="brand-name-plume">LA PLUME</span>
+            </span>
+          </a>
+          <p class="footer-tagline">Partage • Protection • Entraide</p>
+        </div>
+        <nav class="footer-nav" aria-label="Navigation pied de page">
+          <a href="index.html">Accueil</a>
+          <a href="a-propos.html" class="active">À propos</a>
+          <a href="index.html#forum">Communauté</a>
+          <a href="evenements.html">Événements</a>
+          <a href="ressources.html">Ressources</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="footer-social">
+          <span class="social-heading">Suivez-nous</span>
+          <div class="social-icons">
+            <a href="#youtube" aria-label="YouTube" class="social-link" data-social="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2A29.4 29.4 0 0 0 2 12a29.4 29.4 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2A29.4 29.4 0 0 0 22 12a29.4 29.4 0 0 0-.4-4.8zM10 15.2V8.8l5.3 3.2-5.3 3.2z"/></svg></a>
+            <a href="#facebook" aria-label="Facebook" class="social-link" data-social="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2A9.8 9.8 0 0 0 10.5 21.7v-6.9H8v-2.8h2.5V9.8c0-2.5 1.5-3.8 3.7-3.8 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6v1.8h2.7l-.4 2.8h-2.3v6.9A9.8 9.8 0 0 0 12 2.2z"/></svg></a>
+            <a href="#instagram" aria-label="Instagram" class="social-link" data-social="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="#x" aria-label="X" class="social-link" data-social="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 3h3.2l-7 8 8.2 10h-6.4l-5-6.6L5.5 21H2.3l7.5-8.6L1.9 3h6.6l4.5 6L18.2 3zm-1.1 16.1h1.8L7.5 4.8H5.6l11.5 14.3z"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Aviary La Plume. Tous droits réservés.</p>
+        <div class="footer-legal"><a href="#confidentialite">Politique de confidentialité</a><span>|</span><a href="#conditions">Conditions d’utilisation</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="joinModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      <div class="modal-brand-badge"><img src="assets/logo-mark.png" alt="Logo Aviary La Plume" class="modal-logo-img" width="60" height="60" /></div>
+      <h2 class="modal-title">Rejoindre la communauté</h2>
+      <p class="modal-desc">Créez votre profil gratuitement chez Aviary La Plume.</p>
+      <form id="joinForm" class="modal-form">
+        <label class="form-field"><span>Nom complet ou pseudo</span><input type="text" id="joinNameInput" required placeholder="Ex : Léa Martin" /></label>
+        <label class="form-field"><span>Adresse e-mail</span><input type="email" id="joinEmailInput" required placeholder="lea@exemple.fr" /></label>
+        <label class="form-field"><span>Votre région</span><input type="text" id="joinRegionInput" placeholder="Ex : Paris, Toulouse, Lyon..." /></label>
+        <div class="modal-actions"><button type="button" class="btn btn-outline" data-close-modal>Plus tard</button><button type="submit" class="btn btn-yellow">Créer mon profil</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <script src="i18n.js"></script>
+  <script src="shared.js"></script>
+</body>
+</html>
